@@ -1821,7 +1821,7 @@ footer {
 .mark-light .brand-check { color: #ffffff; }
 .mark-light .brand-eat { color: #a8d9b2; }
 .mark .brand-wordmark { font-size: 21px; font-weight: 800; }
-.reference-brand { gap: 10px; }
+.reference-brand { gap: 3px; }
 .reference-brand .reference-logo-image { width: 58px; height: 58px; }
 .reference-brand .brand-wordmark { font-size: 23px; font-weight: 700; }
 .brand-mark { display: none !important; }
