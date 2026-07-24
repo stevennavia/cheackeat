@@ -31,6 +31,7 @@ test("server-renders the Checkeat landing page", async () => {
   assert.match(html, /\/brand\/iconocheck\.png/);
   assert.match(html, /class="brand-check">Check<\/span>/);
   assert.match(html, /class="brand-eat">eat<\/span>/);
+  assert.match(html, /class="brand-exclaim">!<\/span>/);
   assert.match(html, /\/brand\/characters\/waiter\.png/);
   assert.doesNotMatch(html, /Your site is taking shape|react-loading-skeleton|codex-preview/i);
 });

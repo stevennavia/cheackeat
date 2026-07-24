@@ -1818,6 +1818,7 @@ footer {
 }
 .brand-check { color: var(--ink); }
 .brand-eat { color: var(--green); }
+.brand-exclaim { color: var(--coral); }
 .mark-light .brand-check { color: #ffffff; }
 .mark-light .brand-eat { color: #a8d9b2; }
 .mark .brand-wordmark { font-size: 21px; font-weight: 800; }

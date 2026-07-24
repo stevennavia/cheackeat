@@ -24,7 +24,7 @@ function Mark({ light = false }: { light?: boolean }) {
   return (
     <span className={`mark ${light ? "mark-light" : ""}`} aria-label="Checkeat">
       <img className="mark-logo" src="/brand/iconocheck.png" alt="" />
-      <span className="brand-wordmark"><span className="brand-check">Check</span><span className="brand-eat">eat</span></span>
+      <span className="brand-wordmark"><span className="brand-check">Check</span><span className="brand-eat">eat</span><span className="brand-exclaim">!</span></span>
     </span>
   );
 }
@@ -37,7 +37,7 @@ function Landing({ openApp }: { openApp: () => void }) {
         <header className="reference-header" aria-label="Navegación principal">
           <a className="reference-brand" href="#checkeat-hero-a" aria-label="Checkeat, inicio">
             <img className="reference-logo-image" src="/brand/iconocheck.png" alt="" />
-            <span className="brand-wordmark"><span className="brand-check">Check</span><span className="brand-eat">eat</span></span>
+            <span className="brand-wordmark"><span className="brand-check">Check</span><span className="brand-eat">eat</span><span className="brand-exclaim">!</span></span>
           </a>
           <nav className="reference-nav" aria-label="Secciones">
             <a href="#modulos">Producto</a>
