@@ -3,14 +3,14 @@
 import { useState } from "react";
 
 const modules = [
-  { icon: "↗", title: "Ventas y atención", text: "Pedidos, comandas y pagos sincronizados en todos tus canales." },
-  { icon: "◫", title: "Cocina y producción", text: "Pantalla KDS, tiempos por estación y recetas siempre bajo control." },
-  { icon: "▦", title: "Inventario y costos", text: "Stock en tiempo real, mermas, compras y costo exacto de cada plato." },
-  { icon: "♡", title: "Clientes y marketing", text: "Conoce a tus clientes y crea campañas que los hagan volver." },
-  { icon: "⌗", title: "Mesas y QR", text: "Tus clientes escanean, piden, dividen la cuenta y pagan desde la mesa." },
-  { icon: "◇", title: "Delivery e integraciones", text: "Centraliza pedidos propios y externos en una sola operación." },
-  { icon: "✓", title: "Facturación Chile", text: "Boletas y facturas electrónicas integradas con el flujo del SII." },
-  { icon: "⌁", title: "Reportes y administración", text: "Decisiones claras con ventas, márgenes y operación en una sola vista." },
+  { icon: "↗", title: "Ventas y atención", text: "Pedidos, comandas y pagos sincronizados en todos tus canales.", art: "waiter", alt: "Mesero mostrando el menú QR" },
+  { icon: "◫", title: "Cocina y producción", text: "Pantalla KDS, tiempos por estación y recetas siempre bajo control.", art: "chef", alt: "Chef revisando una orden" },
+  { icon: "▦", title: "Inventario y costos", text: "Stock en tiempo real, mermas, compras y costo exacto de cada plato.", art: "manager", alt: "Administrador revisando analítica" },
+  { icon: "♡", title: "Clientes y marketing", text: "Conoce a tus clientes y crea campañas que los hagan volver.", art: "barista", alt: "Barista preparando una experiencia para clientes" },
+  { icon: "⌗", title: "Mesas y QR", text: "Tus clientes escanean, piden, dividen la cuenta y pagan desde la mesa.", art: "diner", alt: "Comensal pagando desde su teléfono" },
+  { icon: "◇", title: "Delivery e integraciones", text: "Centraliza pedidos propios y externos en una sola operación.", art: "runner", alt: "Repartidor llevando un pedido" },
+  { icon: "✓", title: "Facturación Chile", text: "Boletas y facturas electrónicas integradas con el flujo del SII.", art: "checky", alt: "Checky, asistente de pagos QR" },
+  { icon: "⌁", title: "Reportes y administración", text: "Decisiones claras con ventas, márgenes y operación en una sola vista.", art: "admin", alt: "Administradora revisando el dashboard" },
 ];
 
 const orders = [
@@ -23,6 +23,7 @@ const orders = [
 function Mark({ light = false }: { light?: boolean }) {
   return (
     <span className={`mark ${light ? "mark-light" : ""}`} aria-label="Checkeat">
+      <img className="mark-logo" src="/brand/checkeat-logo.png" alt="" />
       <span className="mark-symbol">C</span>
       <span>Checkeat</span>
     </span>
@@ -32,62 +33,73 @@ function Mark({ light = false }: { light?: boolean }) {
 function Landing({ openApp }: { openApp: () => void }) {
   return (
     <main className="landing">
-      <nav className="site-nav">
-        <Mark />
-        <div className="nav-links" aria-label="Navegación principal">
-          <a href="#solucion">Solución</a>
-          <a href="#qr">Experiencia QR</a>
-          <a href="#modulos">Módulos</a>
-        </div>
-        <button className="button button-dark button-small" onClick={openApp}>Ver plataforma <span>↗</span></button>
-      </nav>
+      <section id="checkeat-hero-a">
+        <div className="ambient-ring" aria-hidden="true" />
+        <header className="reference-header" aria-label="Navegación principal">
+          <a className="reference-brand" href="#checkeat-hero-a" aria-label="Checkeat, inicio">
+            <img className="reference-logo-image" src="/brand/checkeat-logo.png" alt="" />
+            <span className="brand-mark" aria-hidden="true" />
+            <span>checkeat</span>
+          </a>
+          <nav className="reference-nav" aria-label="Secciones">
+            <a href="#modulos">Producto</a>
+            <a href="#qr">Soluciones</a>
+            <a href="#control">Recursos</a>
+            <a href="#precios">Precios</a>
+          </nav>
+          <div className="reference-header-actions">
+            <button className="reference-login" onClick={openApp}>Iniciar sesión</button>
+            <button className="reference-btn reference-btn-primary" onClick={openApp}>Solicita una demo <span>↗</span></button>
+          </div>
+        </header>
 
-      <section className="hero" id="solucion">
-        <div className="hero-copy">
-          <div className="eyebrow"><span className="live-dot" /> Hecho para restaurantes que quieren crecer</div>
-          <h1>Tu restaurante,<br /><em>en perfecto orden.</em></h1>
-          <p>Checkeat conecta ventas, cocina, inventario y clientes en una plataforma simple. Menos caos operativo. Más tiempo para crear experiencias memorables.</p>
-          <div className="hero-actions">
-            <button className="button button-coral" onClick={openApp}>Explorar Checkeat <span>→</span></button>
-            <a className="text-link" href="#qr"><span className="play">▶</span> Ver cómo funciona</a>
-          </div>
-          <div className="hero-proof">
-            <span className="avatar-stack"><i>MC</i><i>FB</i><i>PL</i></span>
-            <span><strong>+250 restaurantes</strong><br />operan mejor con Checkeat</span>
-          </div>
-        </div>
+        <div className="reference-hero" id="solucion">
+          <section className="reference-copy" aria-labelledby="reference-hero-title">
+            <p className="reference-eyebrow">Gestión gastronómica, en tiempo real</p>
+            <h1 id="reference-hero-title">Tu restaurante, <em>latiendo</em> en un solo lugar.</h1>
+            <p className="reference-support">Ventas, turnos, costos y equipo conectados para que tomes mejores decisiones, sin apagar incendios.</p>
+            <div className="reference-actions">
+              <button className="reference-btn reference-btn-primary" onClick={openApp}>Solicita una demo <span>↗</span></button>
+              <a className="reference-btn reference-btn-secondary" href="#control">Ver cómo funciona <span>→</span></a>
+            </div>
+            <p className="reference-trust">Configuración guiada · Soporte humano · Datos en tiempo real</p>
+          </section>
 
-        <div className="hero-visual" aria-label="Vista previa del software Checkeat">
-          <div className="hero-orbit orbit-one" />
-          <div className="hero-orbit orbit-two" />
-          <div className="dashboard-preview">
-            <div className="preview-sidebar">
-              <Mark light />
-              {["⌂", "↗", "▦", "◫", "♡", "⌁"].map((item, i) => <span key={item} className={i === 0 ? "active" : ""}>{item}</span>)}
-            </div>
-            <div className="preview-main">
-              <div className="preview-head"><div><small>Viernes, 17 de julio</small><h3>Buenas tardes, Martina</h3></div><span className="preview-user">MG</span></div>
-              <div className="preview-kpis">
-                <div><span>Ventas de hoy</span><strong>$1.284.600</strong><small>↑ 12,4%</small></div>
-                <div><span>Pedidos</span><strong>184</strong><small>↑ 8,2%</small></div>
-                <div><span>Ticket promedio</span><strong>$18.420</strong><small>↑ 4,1%</small></div>
+          <section className="reference-product" aria-label="Vista de operaciones en vivo del restaurante">
+            <div className="mint-disc" aria-hidden="true" />
+            <div className="leaf-shape" aria-hidden="true" />
+            <div className="reference-dashboard">
+              <div className="reference-dashboard-bar">
+                <div className="dash-location"><span className="location-icon">C</span><span>Casa Marina · Providencia</span></div>
+                <span className="dash-status">Operación saludable</span>
               </div>
-              <div className="preview-grid">
-                <div className="mini-chart">
-                  <div className="mini-title"><strong>Ventas por hora</strong><span>Hoy</span></div>
-                  <div className="bars">{[28,42,34,58,49,75,65,88,76,94].map((h,i)=><i key={i} style={{height:`${h}%`}} />)}</div>
+              <div className="reference-dashboard-body">
+                <div className="reference-dashboard-left">
+                  <article className="reference-card reference-metric accent">
+                    <p className="metric-label">Ventas hoy</p><p className="metric-value">$4,28M</p><p className="metric-foot">↑ 12,4% vs. jueves pasado</p>
+                  </article>
+                  <article className="reference-card reference-metric">
+                    <p className="metric-label">Cubiertos</p><p className="metric-value">184</p><p className="metric-foot">73% de ocupación</p>
+                  </article>
+                  <article className="reference-card reference-sales">
+                    <div className="sales-head"><div><p className="sales-title">Ritmo de ventas</p><p className="sales-total">$4.280.540</p></div><span className="sales-delta">▲ 8,2%</span></div>
+                    <div className="reference-chart">{[20,29,38,53,48,71,64,82,94,76,60].map((height, index)=><span key={index} className={`reference-bar ${index === 8 ? "hot" : ""}`} style={{height:`${height}%`}} />)}</div>
+                    <div className="chart-axis"><span>12:00</span><span>15:00</span><span>18:00</span><span>21:00</span></div>
+                  </article>
                 </div>
-                <div className="mini-orders">
-                  <div className="mini-title"><strong>En curso</strong><b>12</b></div>
-                  <p><i className="order-dot amber" /> Mesa 08 <span>8 min</span></p>
-                  <p><i className="order-dot green" /> Delivery <span>Listo</span></p>
-                  <p><i className="order-dot amber" /> Mesa 03 <span>4 min</span></p>
-                </div>
+                <aside className="reference-card activity-card">
+                  <div className="activity-head"><h2>Ahora en el local</h2><span className="activity-live">En vivo</span></div>
+                  <ol className="activity-list">
+                    <li><span className="activity-icon">$</span><div><p><strong>Mesa 14</strong> cerró una venta por $86.400</p><small>Hace 1 min</small></div></li>
+                    <li><span className="activity-icon">✓</span><div><p><strong>Turno cena</strong> llegó a 73% de ocupación</p><small>Hace 4 min</small></div></li>
+                    <li><span className="activity-icon">↘</span><div><p><strong>Costo de cocina</strong> bajó 2,1 pts esta semana</p><small>Actualizado hoy</small></div></li>
+                    <li><span className="activity-icon">8</span><div><p><strong>8 personas</strong> activas en el equipo</p><small>Turno actual</small></div></li>
+                  </ol>
+                </aside>
               </div>
             </div>
-          </div>
-          <div className="floating-card floating-order"><span className="float-icon">✓</span><div><strong>Pedido pagado</strong><small>Mesa 12 · $28.450</small></div></div>
-          <div className="floating-card floating-stock"><span>Stock crítico</span><strong>Palta Hass</strong><small>Quedan 2,4 kg</small></div>
+            <div className="reference-floating-order"><span className="order-check">✓</span><p>Nueva orden ingresada <strong>#1084</strong><small>Cocina · hace unos segundos</small></p></div>
+          </section>
         </div>
       </section>
 
@@ -101,8 +113,9 @@ function Landing({ openApp }: { openApp: () => void }) {
           <p>Desde la primera venta del día hasta el cierre de caja. Checkeat mantiene cada área hablando el mismo idioma.</p>
         </div>
         <div className="module-grid">
-          {modules.map((module, i) => (
-            <article className={`module-card ${i === 4 ? "featured" : ""}`} key={module.title}>
+            {modules.map((module, i) => (
+              <article className={`module-card ${i === 4 ? "featured" : ""}`} key={module.title}>
+              <div className="module-art" aria-hidden="true"><img src={`/brand/characters/${module.art}.png`} alt={module.alt} /></div>
               <span className="module-icon">{module.icon}</span>
               <span className="module-index">0{i + 1}</span>
               <h3>{module.title}</h3>
@@ -113,8 +126,53 @@ function Landing({ openApp }: { openApp: () => void }) {
         </div>
       </section>
 
+      <section className="control-section" id="control">
+        <div className="control-heading">
+          <div className="section-character section-character-admin" aria-hidden="true"><img src="/brand/characters/admin.png" alt="" /></div>
+          <span className="kicker kicker-light">OPERACIÓN EN TIEMPO REAL</span>
+          <h2>Tu centro de control.<br /><em>Todo ocurre aquí.</em></h2>
+          <p>Ventas, mesas y cocina sincronizadas en una sola pantalla para que cada turno fluya sin fricciones.</p>
+        </div>
+        <div className="control-window">
+          <div className="window-bar">
+            <span className="window-dots"><i /><i /><i /></span>
+            <span>checkeat.app · La Mesa, Providencia</span>
+            <b>En vivo</b>
+          </div>
+          <div className="control-content">
+            <div className="control-metrics">
+              <article><small>VENTAS HOY (CLP)</small><strong>$1.284.600</strong><span>+12,4% vs ayer</span></article>
+              <article><small>PEDIDOS ABIERTOS</small><strong>24</strong><span>Promedio 14 min</span></article>
+              <article><small>TICKET PROMEDIO</small><strong>$18.420</strong><span>Estable</span></article>
+              <article><small>OCUPACIÓN</small><strong>78%</strong><span>18 de 23 mesas</span></article>
+            </div>
+            <div className="control-columns">
+              <div className="tables-board">
+                <div className="control-label">MAPA DE MESAS <span>Salón principal</span></div>
+                <div className="tables-map">
+                  {[
+                    ["T1", "Pagando", "pay"], ["T2", "Libre", "free"], ["T3", "Por pedir", "waiting"],
+                    ["T4", "Ocupada", "busy"], ["T5", "Ocupada", "busy"], ["T6", "Libre", "free"],
+                    ["T7", "Cuenta", "pay"], ["T8", "Libre", "free"], ["T9", "Ocupada", "busy"], ["T10", "Libre", "free"],
+                  ].map(([table, status, tone]) => <div className={`table-seat ${tone}`} key={table}><strong>{table}</strong><small>{status}</small></div>)}
+                </div>
+              </div>
+              <div className="kitchen-board">
+                <div className="control-label">COCINA ACTIVA <span>7 pedidos</span></div>
+                {[
+                  ["Mesa 08 · #1842", "2× Hamburguesa · 2× Papas", "08:14"],
+                  ["Delivery · #1841", "1× Salmón · 1× Ensalada", "11:02"],
+                  ["Mesa 03 · #1840", "3× Pizza · 1× Cerveza", "14:48"],
+                ].map(([title, detail, time], i) => <article className={`kitchen-ticket ticket-${i + 1}`} key={title}><div><strong>{title}</strong><small>{detail}</small></div><span>{time}</span></article>)}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <section className="qr-section" id="qr">
         <div className="qr-phone-wrap">
+          <div className="qr-illustration-card" aria-hidden="true"><img src="/brand/characters/waiter.png" alt="" /></div>
           <div className="phone">
             <div className="phone-top"><span>9:41</span><i /></div>
             <div className="restaurant-photo"><span>La Mesa · Providencia</span></div>
@@ -140,7 +198,37 @@ function Landing({ openApp }: { openApp: () => void }) {
         </div>
       </section>
 
+      <section className="pricing-section" id="precios">
+        <div className="pricing-heading">
+          <span className="kicker">PRECIOS</span>
+          <h2>Simple, sin sorpresas.</h2>
+          <p>Sin costo por transacción. Cancela cuando quieras.</p>
+        </div>
+        <div className="pricing-grid">
+          <article className="price-card">
+            <div><h3>Base</h3><p>Para pequeños locales y foodtrucks</p></div>
+            <div className="price"><strong>$29.900</strong><span>/mes</span></div>
+            <ul><li>Hasta 5 mesas</li><li>POS + pantalla de cocina</li><li>Facturación SII básica</li><li>Soporte por email</li></ul>
+            <button className="button button-dark" onClick={openApp}>Empezar con Base</button>
+          </article>
+          <article className="price-card price-featured">
+            <span className="popular-pill">MÁS ELEGIDO</span>
+            <div><h3>Pro</h3><p>El motor de los restaurantes en crecimiento</p></div>
+            <div className="price"><strong>$59.900</strong><span>/mes</span></div>
+            <ul><li>Mesas ilimitadas</li><li>QR pide y paga</li><li>Inventario y recetarios</li><li>SII automático</li><li>Integración delivery</li><li>Soporte prioritario</li></ul>
+            <button className="button button-coral" onClick={openApp}>Empezar con Pro</button>
+          </article>
+          <article className="price-card">
+            <div><h3>Multi-local</h3><p>Para cadenas y múltiples sucursales</p></div>
+            <div className="price"><strong>$99.900</strong><span>/mes</span></div>
+            <ul><li>Todo lo del plan Pro</li><li>Dashboard multi-local</li><li>API e integraciones custom</li><li>Onboarding dedicado</li><li>Soporte 24/7 VIP</li></ul>
+            <button className="button button-dark" onClick={openApp}>Hablar con ventas</button>
+          </article>
+        </div>
+      </section>
+
       <section className="closing-cta">
+        <div className="closing-character" aria-hidden="true"><img src="/brand/characters/checky.png" alt="" /></div>
         <span className="kicker">EL PRÓXIMO TURNO EMPIEZA HOY</span>
         <h2>Haz que tu restaurante<br /><em>funcione como debería.</em></h2>
         <p>Descubre cómo Checkeat puede ordenar tu operación y ayudarte a crecer.</p>
