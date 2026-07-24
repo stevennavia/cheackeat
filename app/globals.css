@@ -1801,3 +1801,31 @@ footer {
   .qr-illustration-card { width: 84px; height: 112px; left: 0; bottom: 72px; border-width: 5px; }
   .closing-character { right: 3%; width: 92px; height: 112px; }
 }
+
+/* Official Checkeat mark and wordmark: final cascade */
+.mark-logo,
+.reference-logo-image {
+  object-fit: contain;
+  padding: 2px;
+  background: var(--vanilla);
+}
+.brand-wordmark {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0;
+  line-height: 1;
+  letter-spacing: -.055em;
+}
+.brand-check { color: var(--ink); }
+.brand-eat { color: var(--green); }
+.mark-light .brand-check { color: #ffffff; }
+.mark-light .brand-eat { color: #a8d9b2; }
+.mark .brand-wordmark { font-size: 21px; font-weight: 800; }
+.reference-brand { gap: 10px; }
+.reference-brand .brand-wordmark { font-size: 23px; font-weight: 700; }
+.brand-mark { display: none !important; }
+
+@media (max-width: 760px) {
+  .reference-brand .reference-logo-image { width: 36px; height: 36px; }
+  .reference-brand .brand-wordmark { font-size: 20px; }
+}
