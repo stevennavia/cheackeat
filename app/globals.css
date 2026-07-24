@@ -1806,8 +1806,8 @@ footer {
 .mark-logo,
 .reference-logo-image {
   object-fit: contain;
-  padding: 2px;
-  background: var(--vanilla);
+  padding: 0;
+  background: transparent;
 }
 .brand-wordmark {
   display: inline-flex;
@@ -1822,10 +1822,11 @@ footer {
 .mark-light .brand-eat { color: #a8d9b2; }
 .mark .brand-wordmark { font-size: 21px; font-weight: 800; }
 .reference-brand { gap: 10px; }
+.reference-brand .reference-logo-image { width: 58px; height: 58px; }
 .reference-brand .brand-wordmark { font-size: 23px; font-weight: 700; }
 .brand-mark { display: none !important; }
 
 @media (max-width: 760px) {
-  .reference-brand .reference-logo-image { width: 36px; height: 36px; }
+  .reference-brand .reference-logo-image { width: 48px; height: 48px; }
   .reference-brand .brand-wordmark { font-size: 20px; }
 }
