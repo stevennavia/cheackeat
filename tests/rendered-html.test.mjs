@@ -26,7 +26,7 @@ test("server-renders the Checkeat landing page", async () => {
   assert.match(html, /id="checkeat-hero-a"/);
   assert.match(html, /GESTIÓN GASTRONÓMICA EN TIEMPO REAL/);
   assert.match(html, /Todo tu restaurante,<br\s*\/><em>en un solo lugar\.<\/em>/);
-  assert.match(html, /Ventas, mesas, inventario, costos y equipo conectados para que tengas el control de tu operación en tiempo real\./);
+  assert.match(html, /Ventas, inventario, costos y equipo conectados para que gestiones toda tu operación con claridad y en tiempo real\./);
   assert.match(html, /Una plataforma\./);
   assert.match(html, /Todo tu restaurante\./);
   assert.match(html, /OPERACIÓN EN TIEMPO REAL/);
