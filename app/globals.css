@@ -1983,7 +1983,7 @@ footer {
 .hero-chef-card {
   position: absolute;
   z-index: 4;
-  left: -42px;
+  left: -58px;
   bottom: 12px;
   width: 190px;
   height: 260px;
@@ -2007,12 +2007,12 @@ footer {
   object-position: center bottom;
 }
 @media (max-width: 1120px) {
-  .hero-chef-card { left: -8px; }
+  .hero-chef-card { left: -24px; }
 }
 @media (max-width: 760px) {
   .location-icon { width: 30px; height: 30px; }
   .hero-chef-card {
-    left: 0;
+    left: -10px;
     bottom: 24px;
     width: 136px;
     height: 190px;
