@@ -68,7 +68,7 @@ function Landing({ openApp }: { openApp: () => void }) {
             <div className="leaf-shape" aria-hidden="true" />
             <div className="reference-dashboard">
               <div className="reference-dashboard-bar">
-                <div className="dash-location"><span className="location-icon">C</span><span>Casa Marina · Providencia</span></div>
+                <div className="dash-location"><span className="location-icon"><img src="/brand/iconocheck.png" alt="" /></span><span>Casa Marina · Providencia</span></div>
                 <span className="dash-status">Operación saludable</span>
               </div>
               <div className="reference-dashboard-body">
@@ -97,6 +97,10 @@ function Landing({ openApp }: { openApp: () => void }) {
               </div>
             </div>
             <div className="reference-floating-order"><span className="order-check">✓</span><p>Nueva orden ingresada <strong>#1084</strong><small>Cocina · hace unos segundos</small></p></div>
+            <div className="hero-chef-card" aria-hidden="true">
+              <span>Cocina conectada</span>
+              <img src="/brand/hero-chef.png" alt="" />
+            </div>
           </section>
         </div>
       </section>

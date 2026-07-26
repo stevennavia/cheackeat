@@ -32,6 +32,8 @@ test("server-renders the Checkeat landing page", async () => {
   assert.match(html, /OPERACIÓN EN TIEMPO REAL/);
   assert.match(html, /Simple, sin sorpresas\./);
   assert.match(html, /\/brand\/iconocheck\.png/);
+  assert.match(html, /\/brand\/hero-chef\.png/);
+  assert.match(html, /class="hero-chef-card"/);
   assert.match(html, /class="brand-check">Check<\/span>/);
   assert.match(html, /class="brand-eat">eat<\/span>/);
   assert.doesNotMatch(html, /brand-exclaim|Checkeat!/);
@@ -57,6 +59,7 @@ test("keeps brand assets and visual tokens available", async () => {
   for (const asset of [
     "../public/brand/checkeat-logo.png",
     "../public/brand/iconocheck.png",
+    "../public/brand/hero-chef.png",
     "../public/brand/checkeat-characters.png",
     "../public/brand/characters/waiter.png",
     "../public/brand/characters/chef.png",
