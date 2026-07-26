@@ -184,7 +184,7 @@ function Landing({ openApp }: { openApp: () => void }) {
 
       <section className="qr-section" id="qr">
         <div className="qr-phone-wrap">
-          <div className="qr-illustration-card" aria-hidden="true"><img src="/brand/characters/waiter.png" alt="" /></div>
+          <div className="qr-illustration-card" aria-hidden="true"><img src="/brand/qr-checky.png" alt="" /></div>
           <div className="phone">
             <div className="phone-top"><span>9:41</span><i /></div>
             <div className="restaurant-photo"><span>La Mesa · Providencia</span></div>
