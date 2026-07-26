@@ -56,6 +56,7 @@ test("keeps brand assets and visual tokens available", async () => {
   assert.match(css, /--green:\s*#2A9D8F/i);
   assert.match(css, /--orange:\s*#FFAB69/i);
   assert.match(css, /logo-strip-marquee/);
+  assert.match(css, /content:\s*"•"/);
   assert.match(css, /background:\s*#ffffff/);
 
   for (const asset of [

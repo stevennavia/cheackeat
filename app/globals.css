@@ -2059,9 +2059,11 @@ footer {
   letter-spacing: .09em;
 }
 .logo-strip-track span::after {
-  content: "✦";
-  color: var(--amber);
-  font-size: 11px;
+  content: "•";
+  color: var(--coral);
+  font-size: 20px;
+  line-height: 1;
+  transform: translateY(-1px);
 }
 .logo-strip-track span:nth-child(5n + 2) { color: var(--green); }
 .logo-strip-track span:nth-child(5n + 3) { color: var(--amber); }
