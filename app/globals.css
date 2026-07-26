@@ -2045,6 +2045,8 @@ footer {
   display: flex;
   align-items: center;
   animation: logo-strip-marquee 24s linear infinite;
+  animation-iteration-count: infinite;
+  animation-play-state: running;
   will-change: transform;
 }
 .logo-strip-group {
