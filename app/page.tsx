@@ -107,8 +107,11 @@ function Landing({ openApp }: { openApp: () => void }) {
 
       <section className="modules-section" id="modulos">
         <div className="section-heading">
-          <div><span className="kicker">TODO CONECTADO</span><h2>Una plataforma.<br /><em>Todo tu restaurante.</em></h2></div>
-          <p>Desde la primera venta del día hasta el cierre de caja. Checkeat mantiene cada área hablando el mismo idioma.</p>
+          <div className="section-heading-copy">
+            <span className="kicker">TODO CONECTADO</span>
+            <h2>Una plataforma.<br /><em>Todo tu restaurante.</em></h2>
+            <p>Desde la primera venta del día hasta el cierre de caja. Checkeat mantiene cada área hablando el mismo idioma.</p>
+          </div>
         </div>
         <div className="module-grid">
             {modules.map((module, i) => (
