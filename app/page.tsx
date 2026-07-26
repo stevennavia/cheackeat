@@ -53,9 +53,9 @@ function Landing({ openApp }: { openApp: () => void }) {
 
         <div className="reference-hero" id="solucion">
           <section className="reference-copy" aria-labelledby="reference-hero-title">
-            <p className="reference-eyebrow">Gestión gastronómica, en tiempo real</p>
-            <h1 id="reference-hero-title">Tu restaurante, <em>latiendo</em> en un solo lugar.</h1>
-            <p className="reference-support">Ventas, turnos, costos y equipo conectados para que tomes mejores decisiones, sin apagar incendios.</p>
+            <p className="reference-eyebrow">GESTIÓN GASTRONÓMICA EN TIEMPO REAL</p>
+            <h1 id="reference-hero-title">Todo tu restaurante,<br /><em>en un solo lugar.</em></h1>
+            <p className="reference-support">Ventas, mesas, inventario, costos y equipo conectados para que tengas el control de tu operación en tiempo real.</p>
             <div className="reference-actions">
               <button className="reference-btn reference-btn-primary" onClick={openApp}>Solicita una demo <span>↗</span></button>
               <a className="reference-btn reference-btn-secondary" href="#control">Ver cómo funciona <span>→</span></a>
