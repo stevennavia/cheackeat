@@ -24,6 +24,7 @@ test("server-renders the Checkeat landing page", async () => {
   const html = await response.text();
   assert.match(html, /<title>Checkeat — Todo tu restaurante, en perfecto orden<\/title>/i);
   assert.match(html, /id="checkeat-hero-a"/);
+  assert.match(html, /class="logo-strip-track"/);
   assert.match(html, /GESTIÓN GASTRONÓMICA EN TIEMPO REAL/);
   assert.match(html, /Todo tu restaurante,<br\s*\/><em>en un solo lugar\.<\/em>/);
   assert.match(html, /Ventas, inventario, costos y equipo conectados para que gestiones toda tu operación con claridad y en tiempo real\./);
@@ -54,6 +55,7 @@ test("keeps brand assets and visual tokens available", async () => {
   assert.match(css, /--coral:\s*#FF6B6B/i);
   assert.match(css, /--green:\s*#2A9D8F/i);
   assert.match(css, /--orange:\s*#FFAB69/i);
+  assert.match(css, /logo-strip-marquee/);
   assert.match(css, /background:\s*#ffffff/);
 
   for (const asset of [
