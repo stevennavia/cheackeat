@@ -107,8 +107,12 @@ function Landing({ openApp }: { openApp: () => void }) {
 
       <section className="logo-strip" aria-label="Tipos de restaurantes">
         <div className="logo-strip-track" aria-hidden="true">
-          <span>RESTAURANTES</span><span>CAFETERÍAS</span><span>DARK KITCHENS</span><span>BARES</span><span>FOOD TRUCKS</span>
-          <span>RESTAURANTES</span><span>CAFETERÍAS</span><span>DARK KITCHENS</span><span>BARES</span><span>FOOD TRUCKS</span>
+          <div className="logo-strip-group">
+            <span>RESTAURANTES</span><span>CAFETERÍAS</span><span>DARK KITCHENS</span><span>BARES</span><span>FOOD TRUCKS</span>
+          </div>
+          <div className="logo-strip-group">
+            <span>RESTAURANTES</span><span>CAFETERÍAS</span><span>DARK KITCHENS</span><span>BARES</span><span>FOOD TRUCKS</span>
+          </div>
         </div>
       </section>
 
