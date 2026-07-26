@@ -1875,7 +1875,8 @@ footer {
   grid-column: 2;
   grid-row: 1;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 18px;
+  column-gap: 18px;
+  row-gap: 32px;
   border: 0;
 }
 .module-card,
@@ -1955,7 +1956,7 @@ footer {
     padding: 86px 20px 98px;
   }
   .section-heading-copy > p { margin-top: 24px; }
-  .module-grid { margin-top: 42px; }
+  .module-grid { margin-top: 42px; row-gap: 24px; }
   .module-card,
   .module-card.featured { min-height: 340px; }
   .module-art,
