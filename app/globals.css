@@ -1985,25 +1985,18 @@ footer {
   z-index: 4;
   left: -42px;
   bottom: 12px;
-  width: 176px;
-  height: 232px;
+  width: 190px;
+  height: 260px;
   overflow: hidden;
-  border: 1px solid rgba(255, 107, 107, .42);
-  border-radius: 20px;
-  background: #1d211f;
-  box-shadow: 0 24px 52px rgba(8, 27, 20, .24);
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
   transform: rotate(-2deg);
   animation: reference-float 6s ease-in-out infinite;
 }
 .hero-chef-card span {
-  position: absolute;
-  z-index: 1;
-  top: 12px;
-  left: 13px;
-  color: #ffffff;
-  font: 700 8px/1 var(--font-geist-mono), monospace;
-  letter-spacing: .07em;
-  text-transform: uppercase;
+  display: none;
 }
 .hero-chef-card img {
   width: 100%;
@@ -2021,9 +2014,7 @@ footer {
   .hero-chef-card {
     left: 0;
     bottom: 24px;
-    width: 122px;
-    height: 166px;
-    border-radius: 18px;
+    width: 136px;
+    height: 190px;
   }
-  .hero-chef-card span { top: 9px; left: 9px; font-size: 6px; }
 }
