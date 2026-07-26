@@ -2119,3 +2119,24 @@ footer {
   .reference-brand .reference-logo-image { width: 60px; height: 60px; }
   .reference-brand .brand-wordmark { font-size: 21px; }
 }
+
+/* Pricing on a clean white surface */
+.pricing-section { background: #ffffff; }
+.price-card,
+.price-card:nth-child(odd),
+.price-featured {
+  background: #ffffff;
+  color: var(--ink);
+}
+.price-featured {
+  border: 2px solid var(--green);
+  box-shadow: 0 24px 58px rgba(42, 157, 143, .14);
+}
+.price-featured > div > p,
+.price-featured .price span,
+.price-featured ul { color: var(--muted); }
+.price-featured li::before { color: var(--green); }
+.popular-pill {
+  background: var(--green);
+  color: #ffffff;
+}
