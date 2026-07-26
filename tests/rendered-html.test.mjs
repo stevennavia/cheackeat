@@ -31,7 +31,7 @@ test("server-renders the Checkeat landing page", async () => {
   assert.match(html, /\/brand\/iconocheck\.png/);
   assert.match(html, /class="brand-check">Check<\/span>/);
   assert.match(html, /class="brand-eat">eat<\/span>/);
-  assert.match(html, /class="brand-exclaim">!<\/span>/);
+  assert.doesNotMatch(html, /brand-exclaim|Checkeat!/);
   assert.match(html, /\/brand\/characters\/waiter\.png/);
   assert.doesNotMatch(html, /Your site is taking shape|react-loading-skeleton|codex-preview/i);
 });
@@ -45,8 +45,10 @@ test("keeps brand assets and visual tokens available", async () => {
   assert.match(page, /module-art/);
   assert.match(page, /section-character-admin/);
   assert.match(page, /qr-illustration-card/);
-  assert.match(css, /--vanilla:\s*#fff4dc/);
-  assert.match(css, /--coral:\s*#e33b26/);
+  assert.match(css, /--vanilla:\s*#F8D685/i);
+  assert.match(css, /--coral:\s*#FF6B6B/i);
+  assert.match(css, /--green:\s*#2A9D8F/i);
+  assert.match(css, /--orange:\s*#FFAB69/i);
   assert.match(css, /background:\s*#ffffff/);
 
   for (const asset of [
