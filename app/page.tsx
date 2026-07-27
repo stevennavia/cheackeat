@@ -29,7 +29,7 @@ const heroActivityFeed = [
   { id: "delivery", icon: "↗", title: "Delivery #1841", text: "está listo para despacho", time: "Hace 2 min" },
 ];
 
-function useCountUp(target: number, duration = 1500) {
+function useCountUp(target: number, duration = 3000) {
   const [value, setValue] = useState(0);
 
   useEffect(() => {
@@ -70,7 +70,7 @@ function Mark({ light = false }: { light?: boolean }) {
 
 function Landing({ openApp }: { openApp: () => void }) {
   const salesToday = useCountUp(4_280_000);
-  const covers = useCountUp(184, 1200);
+  const covers = useCountUp(184, 2700);
   const [activityOffset, setActivityOffset] = useState(0);
   const [activeBar, setActiveBar] = useState(0);
 
@@ -78,10 +78,10 @@ function Landing({ openApp }: { openApp: () => void }) {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const activityTimer = window.setInterval(() => {
       setActivityOffset((current) => (current + 1) % heroActivityFeed.length);
-    }, 3600);
+    }, 2400);
     const barTimer = window.setInterval(() => {
       setActiveBar((current) => (current + 1) % 11);
-    }, 720);
+    }, 1200);
     return () => {
       window.clearInterval(activityTimer);
       window.clearInterval(barTimer);
