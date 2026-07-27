@@ -29,7 +29,22 @@ const heroActivityFeed = [
   { id: "delivery", icon: "↗", title: "Delivery #1841", text: "está listo para despacho", time: "Hace 2 min" },
 ];
 
-function useCountUp(target: number, duration = 5000) {
+const controlTables = [
+  { table: "T1", status: "Pagando", tone: "pay", detail: "4 cubiertos · $86.400" },
+  { table: "T2", status: "Libre", tone: "free", detail: "Disponible ahora" },
+  { table: "T3", status: "Por pedir", tone: "waiting", detail: "2 cubiertos · QR activo" },
+  { table: "T4", status: "Ocupada", tone: "busy", detail: "6 cubiertos · 18 min" },
+  { table: "T5", status: "Ocupada", tone: "busy", detail: "2 cubiertos · 32 min" },
+  { table: "T6", status: "Libre", tone: "free", detail: "Disponible ahora" },
+  { table: "T7", status: "Cuenta", tone: "pay", detail: "3 cubiertos · $52.900" },
+  { table: "T8", status: "Libre", tone: "free", detail: "Disponible ahora" },
+  { table: "T9", status: "Ocupada", tone: "busy", detail: "4 cubiertos · 41 min" },
+  { table: "T10", status: "Libre", tone: "free", detail: "Disponible ahora" },
+] as const;
+
+type ControlFilter = "all" | "active" | "free";
+
+function useCountUp(target: number, duration = 5000, startDelay = 300) {
   const [value, setValue] = useState(0);
 
   useEffect(() => {
@@ -38,18 +53,23 @@ function useCountUp(target: number, duration = 5000) {
       return () => cancelAnimationFrame(finalFrame);
     }
 
-    let frame = 0;
-    const startedAt = performance.now();
-    const tick = (now: number) => {
-      const progress = Math.min((now - startedAt) / duration, 1);
-      const eased = 1 - Math.pow(1 - progress, 3);
-      setValue(Math.round(target * eased));
-      if (progress < 1) frame = requestAnimationFrame(tick);
-    };
+    let frame: number | undefined;
+    const startTimer = window.setTimeout(() => {
+      const startedAt = performance.now();
+      const tick = (now: number) => {
+        const progress = Math.min((now - startedAt) / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        setValue(Math.round(target * eased));
+        if (progress < 1) frame = requestAnimationFrame(tick);
+      };
+      frame = requestAnimationFrame(tick);
+    }, startDelay);
 
-    frame = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(frame);
-  }, [duration, target]);
+    return () => {
+      window.clearTimeout(startTimer);
+      if (frame !== undefined) cancelAnimationFrame(frame);
+    };
+  }, [duration, startDelay, target]);
 
   return value;
 }
@@ -69,16 +89,18 @@ function Mark({ light = false }: { light?: boolean }) {
 }
 
 function Landing({ openApp }: { openApp: () => void }) {
-  const salesToday = useCountUp(4_280_000);
-  const covers = useCountUp(184, 4500);
+  const salesToday = useCountUp(4_280_000, 9000);
+  const covers = useCountUp(184, 8000);
   const [activityOffset, setActivityOffset] = useState(0);
   const [activeBar, setActiveBar] = useState(0);
+  const [controlFilter, setControlFilter] = useState<ControlFilter>("all");
+  const [selectedControlTable, setSelectedControlTable] = useState("T1");
 
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const activityTimer = window.setInterval(() => {
       setActivityOffset((current) => (current + 1) % heroActivityFeed.length);
-    }, 2400);
+    }, 3200);
     const barTimer = window.setInterval(() => {
       setActiveBar((current) => (current + 1) % 11);
     }, 1200);
@@ -91,6 +113,12 @@ function Landing({ openApp }: { openApp: () => void }) {
   const visibleActivities = Array.from({ length: 4 }, (_, index) => {
     return heroActivityFeed[(activityOffset + index) % heroActivityFeed.length];
   });
+  const visibleControlTables = controlTables.filter((item) => {
+    if (controlFilter === "free") return item.tone === "free";
+    if (controlFilter === "active") return item.tone !== "free";
+    return true;
+  });
+  const selectedTable = controlTables.find((item) => item.table === selectedControlTable) ?? controlTables[0];
 
   return (
     <main className="landing">
@@ -130,7 +158,7 @@ function Landing({ openApp }: { openApp: () => void }) {
             <div className="leaf-shape" aria-hidden="true" />
             <div className="reference-dashboard">
               <div className="reference-dashboard-bar">
-                <div className="dash-location"><span className="location-icon"><img src="/brand/iconocheck.png" alt="" /></span><span>Casa Marina · Providencia</span></div>
+                <div className="dash-location"><span className="location-icon"><img src="/brand/iconocheck.png" alt="" /></span><span className="brand-wordmark dash-location-wordmark"><span className="brand-check">Check</span><span className="brand-eat">eat</span></span></div>
                 <span className="dash-status">Operación saludable</span>
               </div>
               <div className="reference-dashboard-body">
@@ -157,7 +185,7 @@ function Landing({ openApp }: { openApp: () => void }) {
             </div>
             <div className="reference-floating-order"><span className="order-check">✓</span><p>Nueva orden ingresada <strong>#1084</strong><small>Cocina · hace unos segundos</small></p></div>
             <div className="hero-chef-card" aria-hidden="true">
-              <span>Cocina conectada</span>
+              <span className="hero-chef-silhouette" />
               <img src="/brand/hero-chef.png" alt="" />
             </div>
           </section>
@@ -167,10 +195,22 @@ function Landing({ openApp }: { openApp: () => void }) {
       <section className="logo-strip" aria-label="Tipos de restaurantes">
         <div className="logo-strip-track" aria-hidden="true">
           <div className="logo-strip-group">
-            <span>RESTAURANTES</span><span>CAFETERÍAS</span><span>DARK KITCHENS</span><span>BARES</span><span>FOOD TRUCKS</span>
+            <span>RESTAURANTES</span><i className="logo-strip-dot" aria-hidden="true">•</i><span>CAFETERÍAS</span><i className="logo-strip-dot" aria-hidden="true">•</i><span>DARK KITCHENS</span><i className="logo-strip-dot" aria-hidden="true">•</i><span>BARES</span><i className="logo-strip-dot" aria-hidden="true">•</i><span>FOOD TRUCKS</span><i className="logo-strip-dot" aria-hidden="true">•</i>
           </div>
           <div className="logo-strip-group">
-            <span>RESTAURANTES</span><span>CAFETERÍAS</span><span>DARK KITCHENS</span><span>BARES</span><span>FOOD TRUCKS</span>
+            <span>RESTAURANTES</span><i className="logo-strip-dot" aria-hidden="true">•</i><span>CAFETERÍAS</span><i className="logo-strip-dot" aria-hidden="true">•</i><span>DARK KITCHENS</span><i className="logo-strip-dot" aria-hidden="true">•</i><span>BARES</span><i className="logo-strip-dot" aria-hidden="true">•</i><span>FOOD TRUCKS</span><i className="logo-strip-dot" aria-hidden="true">•</i>
+          </div>
+          <div className="logo-strip-group">
+            <span>RESTAURANTES</span><i className="logo-strip-dot" aria-hidden="true">•</i><span>CAFETERÍAS</span><i className="logo-strip-dot" aria-hidden="true">•</i><span>DARK KITCHENS</span><i className="logo-strip-dot" aria-hidden="true">•</i><span>BARES</span><i className="logo-strip-dot" aria-hidden="true">•</i><span>FOOD TRUCKS</span><i className="logo-strip-dot" aria-hidden="true">•</i>
+          </div>
+          <div className="logo-strip-group">
+            <span>RESTAURANTES</span><i className="logo-strip-dot" aria-hidden="true">•</i><span>CAFETERÍAS</span><i className="logo-strip-dot" aria-hidden="true">•</i><span>DARK KITCHENS</span><i className="logo-strip-dot" aria-hidden="true">•</i><span>BARES</span><i className="logo-strip-dot" aria-hidden="true">•</i><span>FOOD TRUCKS</span><i className="logo-strip-dot" aria-hidden="true">•</i>
+          </div>
+          <div className="logo-strip-group">
+            <span>RESTAURANTES</span><i className="logo-strip-dot" aria-hidden="true">•</i><span>CAFETERÍAS</span><i className="logo-strip-dot" aria-hidden="true">•</i><span>DARK KITCHENS</span><i className="logo-strip-dot" aria-hidden="true">•</i><span>BARES</span><i className="logo-strip-dot" aria-hidden="true">•</i><span>FOOD TRUCKS</span><i className="logo-strip-dot" aria-hidden="true">•</i>
+          </div>
+          <div className="logo-strip-group">
+            <span>RESTAURANTES</span><i className="logo-strip-dot" aria-hidden="true">•</i><span>CAFETERÍAS</span><i className="logo-strip-dot" aria-hidden="true">•</i><span>DARK KITCHENS</span><i className="logo-strip-dot" aria-hidden="true">•</i><span>BARES</span><i className="logo-strip-dot" aria-hidden="true">•</i><span>FOOD TRUCKS</span><i className="logo-strip-dot" aria-hidden="true">•</i>
           </div>
         </div>
       </section>
@@ -178,8 +218,8 @@ function Landing({ openApp }: { openApp: () => void }) {
       <section className="modules-section" id="modulos">
         <div className="section-heading">
           <div className="section-heading-copy">
-            <span className="kicker">TODO CONECTADO</span>
-            <h2>Una plataforma.<br /><em>Todo tu restaurante.</em></h2>
+            <span className="kicker">Gestión Integrada</span>
+            <h2>Una plataforma.<br /><em>Todo conectado.</em></h2>
             <p>Desde la primera venta del día hasta el cierre de caja. Checkeat mantiene cada área hablando el mismo idioma.</p>
           </div>
         </div>
@@ -199,10 +239,10 @@ function Landing({ openApp }: { openApp: () => void }) {
 
       <section className="control-section" id="control">
         <div className="control-heading">
-          <div className="section-character section-character-admin" aria-hidden="true"><img src="/brand/characters/admin.png" alt="" /></div>
+          <div className="section-character section-character-admin" aria-hidden="true"><img src="/brand/characters/control-manager.png" alt="" /></div>
           <span className="kicker kicker-light">OPERACIÓN EN TIEMPO REAL</span>
           <h2>Tu centro de control.<br /><em>Todo ocurre aquí.</em></h2>
-          <p>Ventas, mesas y cocina sincronizadas en una sola pantalla para que cada turno fluya sin fricciones.</p>
+          <p className="control-lede">Ventas, mesas y cocina sincronizadas en una sola pantalla para que cada turno fluya sin fricciones.</p>
         </div>
         <div className="control-window">
           <div className="window-bar">
@@ -219,13 +259,17 @@ function Landing({ openApp }: { openApp: () => void }) {
             </div>
             <div className="control-columns">
               <div className="tables-board">
-                <div className="control-label">MAPA DE MESAS <span>Salón principal</span></div>
+                <div className="control-label control-label-with-action"><span>MAPA DE MESAS</span><span>Salón principal</span></div>
+                <div className="control-toolbar" aria-label="Filtrar mesas">
+                  <div className="control-filters">
+                    {([["all", "Todas"], ["active", "En servicio"], ["free", "Libres"]] as const).map(([filter, label]) => (
+                      <button type="button" key={filter} className={`control-filter ${controlFilter === filter ? "active" : ""}`} onClick={() => setControlFilter(filter)} aria-pressed={controlFilter === filter}>{label}</button>
+                    ))}
+                  </div>
+                  <div className="control-selection" aria-live="polite"><small>{selectedTable.table} · {selectedTable.status}</small><strong>{selectedTable.detail}</strong></div>
+                </div>
                 <div className="tables-map">
-                  {[
-                    ["T1", "Pagando", "pay"], ["T2", "Libre", "free"], ["T3", "Por pedir", "waiting"],
-                    ["T4", "Ocupada", "busy"], ["T5", "Ocupada", "busy"], ["T6", "Libre", "free"],
-                    ["T7", "Cuenta", "pay"], ["T8", "Libre", "free"], ["T9", "Ocupada", "busy"], ["T10", "Libre", "free"],
-                  ].map(([table, status, tone]) => <div className={`table-seat ${tone}`} key={table}><strong>{table}</strong><small>{status}</small></div>)}
+                  {visibleControlTables.map(({ table, status, tone }) => <button type="button" className={`table-seat ${tone} ${selectedControlTable === table ? "selected" : ""}`} key={table} onClick={() => setSelectedControlTable(table)} aria-label={`${table}, ${status}`} aria-pressed={selectedControlTable === table}><strong>{table}</strong><small>{status}</small></button>)}
                 </div>
               </div>
               <div className="kitchen-board">
@@ -243,15 +287,15 @@ function Landing({ openApp }: { openApp: () => void }) {
 
       <section className="qr-section" id="qr">
         <div className="qr-phone-wrap">
-          <div className="qr-illustration-card" aria-hidden="true"><img src="/brand/qr-checky.png" alt="" /></div>
+          <img className="qr-checky-character" src="/brand/characters/checky-qr.png" alt="" aria-hidden="true" />
           <div className="phone">
             <div className="phone-top"><span>9:41</span><i /></div>
-            <div className="restaurant-photo"><span>La Mesa · Providencia</span></div>
+            <div className="restaurant-photo"><img src="/brand/qr/qr-restaurant.png" alt="" /><span>La Mesa · Providencia</span></div>
             <div className="phone-content">
               <small>MESA 08</small><h3>¿Qué se te antoja?</h3>
               <div className="phone-tabs"><b>Favoritos</b><span>Fondos</span><span>Para compartir</span></div>
-              <div className="food-item"><div className="food-pic food-one" /><p><strong>Risotto de setas</strong><small>Parmesano, portobello, aceite de trufa</small><b>$12.990</b></p><button>+</button></div>
-              <div className="food-item"><div className="food-pic food-two" /><p><strong>Salmón a la brasa</strong><small>Puré rústico y vegetales</small><b>$15.490</b></p><button>+</button></div>
+              <div className="food-item"><img className="food-pic food-one" src="/brand/qr/qr-risotto.png" alt="" /><p><strong>Risotto de setas</strong><small>Parmesano, portobello, aceite de trufa</small><b>$12.990</b></p><button>+</button></div>
+              <div className="food-item"><img className="food-pic food-two" src="/brand/qr/qr-salmon.png" alt="" /><p><strong>Salmón a la brasa</strong><small>Puré rústico y vegetales</small><b>$15.490</b></p><button>+</button></div>
               <button className="cart-button">Ver pedido · 2 productos <strong>$28.480</strong></button>
             </div>
           </div>
@@ -299,11 +343,11 @@ function Landing({ openApp }: { openApp: () => void }) {
       </section>
 
       <section className="closing-cta">
-        <div className="closing-character" aria-hidden="true"><img src="/brand/characters/checky.png" alt="" /></div>
+        <div className="closing-character" aria-hidden="true"><img src="/brand/characters/checky-qr.png" alt="" /></div>
         <span className="kicker">EL PRÓXIMO TURNO EMPIEZA HOY</span>
         <h2>Haz que tu restaurante<br /><em>funcione como debería.</em></h2>
         <p>Descubre cómo Checkeat puede ordenar tu operación y ayudarte a crecer.</p>
-        <button className="button button-coral" onClick={openApp}>Ver la plataforma <span>→</span></button>
+        <button className="button button-coral" onClick={openApp}>Hablemos hoy <span>→</span></button>
       </section>
 
       <footer><Mark /><span>Software gastronómico hecho en Chile.</span><span>© 2026 Checkeat</span></footer>
