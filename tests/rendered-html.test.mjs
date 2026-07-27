@@ -27,7 +27,7 @@ test("server-renders the Checkeat landing page", async () => {
   assert.match(html, /class="logo-strip-track"/);
   assert.match(html, /GESTIÓN GASTRONÓMICA EN TIEMPO REAL/);
   assert.match(html, /Todo tu restaurante,<br\s*\/><em>en un solo lugar\.<\/em>/);
-  assert.match(html, /Ventas, inventario, costos y equipo conectados para que gestiones toda tu operación con claridad y en tiempo real\./);
+  assert.match(html, /Controla tus ventas, inventario, costos y equipo conectados para que gestiones toda tu operación con claridad y en tiempo real\./);
   assert.match(html, /Una plataforma\./);
   assert.match(html, /Todo tu restaurante\./);
   assert.match(html, /OPERACIÓN EN TIEMPO REAL/);
@@ -36,6 +36,7 @@ test("server-renders the Checkeat landing page", async () => {
   assert.match(html, /\/brand\/hero-chef\.png/);
   assert.match(html, /\/brand\/qr-checky\.png/);
   assert.match(html, /class="hero-chef-card"/);
+  assert.match(html, /class="activity-list-item"/);
   assert.match(html, /class="brand-check">Check<\/span>/);
   assert.match(html, /class="brand-eat">eat<\/span>/);
   assert.doesNotMatch(html, /brand-exclaim|Checkeat!/);
@@ -59,6 +60,7 @@ test("keeps brand assets and visual tokens available", async () => {
   assert.match(css, /logo-strip-marquee/);
   assert.match(css, /content:\s*"•"/);
   assert.match(css, /mask-image:\s*url\('\/brand\/hero-chef\.png'\)/);
+  assert.match(css, /reference-live-pulse/);
   assert.match(css, /background:\s*#ffffff/);
 
   for (const asset of [

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 const modules = [
   { icon: "↗", title: "Ventas y atención", text: "Pedidos, comandas y pagos sincronizados en todos tus canales.", art: "waiter", alt: "Mesero mostrando el menú QR" },
@@ -20,6 +20,45 @@ const orders = [
   { id: "#1839", source: "Retiro", items: "2 bowls mediterráneos", total: "$19.980", status: "Preparando", tone: "amber" },
 ];
 
+const heroActivityFeed = [
+  { id: "sale", icon: "$", title: "Mesa 14", text: "cerró una venta por $86.400", time: "Hace 1 min" },
+  { id: "shift", icon: "✓", title: "Turno cena", text: "llegó a 73% de ocupación", time: "Hace 4 min" },
+  { id: "cost", icon: "↘", title: "Costo de cocina", text: "bajó 2,1 pts esta semana", time: "Actualizado hoy" },
+  { id: "team", icon: "8", title: "8 personas", text: "activas en el equipo", time: "Turno actual" },
+  { id: "qr", icon: "⌗", title: "Mesa 06", text: "recibió un pedido por QR", time: "Hace 30 seg" },
+  { id: "delivery", icon: "↗", title: "Delivery #1841", text: "está listo para despacho", time: "Hace 2 min" },
+];
+
+function useCountUp(target: number, duration = 1500) {
+  const [value, setValue] = useState(0);
+
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      const finalFrame = requestAnimationFrame(() => setValue(target));
+      return () => cancelAnimationFrame(finalFrame);
+    }
+
+    let frame = 0;
+    const startedAt = performance.now();
+    const tick = (now: number) => {
+      const progress = Math.min((now - startedAt) / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      setValue(Math.round(target * eased));
+      if (progress < 1) frame = requestAnimationFrame(tick);
+    };
+
+    frame = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(frame);
+  }, [duration, target]);
+
+  return value;
+}
+
+function formatSales(value: number) {
+  if (value < 1_000_000) return `$${Math.round(value).toLocaleString("es-CL")}`;
+  return `$${(value / 1_000_000).toFixed(2).replace(".", ",")}M`;
+}
+
 function Mark({ light = false }: { light?: boolean }) {
   return (
     <span className={`mark ${light ? "mark-light" : ""}`} aria-label="Checkeat">
@@ -30,6 +69,29 @@ function Mark({ light = false }: { light?: boolean }) {
 }
 
 function Landing({ openApp }: { openApp: () => void }) {
+  const salesToday = useCountUp(4_280_000);
+  const covers = useCountUp(184, 1200);
+  const [activityOffset, setActivityOffset] = useState(0);
+  const [activeBar, setActiveBar] = useState(0);
+
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const activityTimer = window.setInterval(() => {
+      setActivityOffset((current) => (current + 1) % heroActivityFeed.length);
+    }, 3600);
+    const barTimer = window.setInterval(() => {
+      setActiveBar((current) => (current + 1) % 11);
+    }, 720);
+    return () => {
+      window.clearInterval(activityTimer);
+      window.clearInterval(barTimer);
+    };
+  }, []);
+
+  const visibleActivities = Array.from({ length: 4 }, (_, index) => {
+    return heroActivityFeed[(activityOffset + index) % heroActivityFeed.length];
+  });
+
   return (
     <main className="landing">
       <section id="checkeat-hero-a">
@@ -55,7 +117,7 @@ function Landing({ openApp }: { openApp: () => void }) {
           <section className="reference-copy" aria-labelledby="reference-hero-title">
             <p className="reference-eyebrow">GESTIÓN GASTRONÓMICA EN TIEMPO REAL</p>
             <h1 id="reference-hero-title">Todo tu restaurante,<br /><em>en un solo lugar.</em></h1>
-            <p className="reference-support">Ventas, inventario, costos y equipo conectados para que gestiones toda tu operación con claridad y en tiempo real.</p>
+            <p className="reference-support">Controla tus ventas, inventario, costos y equipo conectados para que gestiones toda tu operación con claridad y en tiempo real.</p>
             <div className="reference-actions">
               <button className="reference-btn reference-btn-primary" onClick={openApp}>Solicita una demo <span>↗</span></button>
               <a className="reference-btn reference-btn-secondary" href="#control">Ver cómo funciona <span>→</span></a>
@@ -74,24 +136,21 @@ function Landing({ openApp }: { openApp: () => void }) {
               <div className="reference-dashboard-body">
                 <div className="reference-dashboard-left">
                   <article className="reference-card reference-metric accent">
-                    <p className="metric-label">Ventas hoy</p><p className="metric-value">$4,28M</p><p className="metric-foot">↑ 12,4% vs. jueves pasado</p>
+                    <p className="metric-label">Ventas hoy</p><p className="metric-value">{formatSales(salesToday)}</p><p className="metric-foot">↑ 12,4% vs. jueves pasado</p>
                   </article>
                   <article className="reference-card reference-metric">
-                    <p className="metric-label">Cubiertos</p><p className="metric-value">184</p><p className="metric-foot">73% de ocupación</p>
+                    <p className="metric-label">Cubiertos</p><p className="metric-value">{covers}</p><p className="metric-foot">73% de ocupación</p>
                   </article>
                   <article className="reference-card reference-sales">
                     <div className="sales-head"><div><p className="sales-title">Ritmo de ventas</p><p className="sales-total">$4.280.540</p></div><span className="sales-delta">▲ 8,2%</span></div>
-                    <div className="reference-chart">{[20,29,38,53,48,71,64,82,94,76,60].map((height, index)=><span key={index} className={`reference-bar ${index === 8 ? "hot" : ""}`} style={{height:`${height}%`}} />)}</div>
+                    <div className="reference-chart">{[20,29,38,53,48,71,64,82,94,76,60].map((height, index)=><span key={index} className={`reference-bar ${index === activeBar ? "hot" : ""}`} style={{height:`${height}%`}} />)}</div>
                     <div className="chart-axis"><span>12:00</span><span>15:00</span><span>18:00</span><span>21:00</span></div>
                   </article>
                 </div>
                 <aside className="reference-card activity-card">
                   <div className="activity-head"><h2>Ahora en el local</h2><span className="activity-live">En vivo</span></div>
-                  <ol className="activity-list">
-                    <li><span className="activity-icon">$</span><div><p><strong>Mesa 14</strong> cerró una venta por $86.400</p><small>Hace 1 min</small></div></li>
-                    <li><span className="activity-icon">✓</span><div><p><strong>Turno cena</strong> llegó a 73% de ocupación</p><small>Hace 4 min</small></div></li>
-                    <li><span className="activity-icon">↘</span><div><p><strong>Costo de cocina</strong> bajó 2,1 pts esta semana</p><small>Actualizado hoy</small></div></li>
-                    <li><span className="activity-icon">8</span><div><p><strong>8 personas</strong> activas en el equipo</p><small>Turno actual</small></div></li>
+                  <ol className="activity-list" aria-live="polite">
+                    {visibleActivities.map((activity, index) => <li className="activity-list-item" key={`${activity.id}-${activityOffset}-${index}`}><span className="activity-icon">{activity.icon}</span><div><p><strong>{activity.title}</strong> {activity.text}</p><small>{activity.time}</small></div></li>)}
                   </ol>
                 </aside>
               </div>
