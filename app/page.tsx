@@ -29,7 +29,7 @@ const heroActivityFeed = [
   { id: "delivery", icon: "↗", title: "Delivery #1841", text: "está listo para despacho", time: "Hace 2 min" },
 ];
 
-function useCountUp(target: number, duration = 3000) {
+function useCountUp(target: number, duration = 5000) {
   const [value, setValue] = useState(0);
 
   useEffect(() => {
@@ -70,7 +70,7 @@ function Mark({ light = false }: { light?: boolean }) {
 
 function Landing({ openApp }: { openApp: () => void }) {
   const salesToday = useCountUp(4_280_000);
-  const covers = useCountUp(184, 2700);
+  const covers = useCountUp(184, 4500);
   const [activityOffset, setActivityOffset] = useState(0);
   const [activeBar, setActiveBar] = useState(0);
 
