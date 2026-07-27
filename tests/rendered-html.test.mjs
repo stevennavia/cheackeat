@@ -138,3 +138,22 @@ test("keeps brand assets and visual tokens available", async () => {
     await access(new URL(asset, import.meta.url));
   }
 });
+
+test("keeps the Vercel build adapter configured separately from Cloudflare", async () => {
+  const [packageJson, viteConfig, vercelConfig] = await Promise.all([
+    readFile(new URL("../package.json", import.meta.url), "utf8"),
+    readFile(new URL("../vite.config.ts", import.meta.url), "utf8"),
+    readFile(new URL("../vercel.json", import.meta.url), "utf8"),
+  ]);
+
+  assert.match(packageJson, /"build:vercel":\s*"NITRO_PRESET=vercel vite build"/);
+  assert.match(packageJson, /"nitro":/);
+  assert.match(viteConfig, /import\("nitro\/vite"\)/);
+  assert.match(viteConfig, /NITRO_PRESET === "vercel"/);
+  assert.match(viteConfig, /import\("@cloudflare\/vite-plugin"\)/);
+
+  const parsedVercel = JSON.parse(vercelConfig);
+  assert.equal(parsedVercel.framework, null);
+  assert.equal(parsedVercel.buildCommand, "npm run build:vercel");
+  assert.equal(parsedVercel.outputDirectory, ".vercel/output");
+});
