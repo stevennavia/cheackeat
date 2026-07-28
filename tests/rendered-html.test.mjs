@@ -23,6 +23,7 @@ test("server-renders the Checkeat landing page", async () => {
 
   const html = await response.text();
   assert.match(html, /<title>Checkeat — Todo tu restaurante, en perfecto orden<\/title>/i);
+  assert.match(html, /<meta name="viewport" content="width=device-width, initial-scale=1"\/>/i);
   assert.match(html, /id="checkeat-hero-a"/);
   assert.match(html, /class="logo-strip-track"/);
   const stripGroups = [...html.matchAll(/<div class="logo-strip-group">([\s\S]*?)<\/div>/g)].map((match) => match[1]);
@@ -62,12 +63,16 @@ test("server-renders the Checkeat landing page", async () => {
 });
 
 test("keeps brand assets and visual tokens available", async () => {
-  const [page, css] = await Promise.all([
+  const [page, layout, css] = await Promise.all([
     readFile(new URL("../app/page.tsx", import.meta.url), "utf8"),
+    readFile(new URL("../app/layout.tsx", import.meta.url), "utf8"),
     readFile(new URL("../app/globals.css", import.meta.url), "utf8"),
   ]);
 
   assert.match(page, /module-art/);
+  assert.match(layout, /export const viewport:\s*Viewport/);
+  assert.match(layout, /width:\s*"device-width"/);
+  assert.match(layout, /initialScale:\s*1/);
   assert.match(page, /section-character-admin/);
   assert.match(page, /control-manager\.png/);
   assert.match(page, /setControlFilter/);
@@ -119,6 +124,11 @@ test("keeps brand assets and visual tokens available", async () => {
   assert.match(css, /\.price-card \.button,[\s\S]*min-height: 50px/);
   assert.match(css, /@media \(hover: none\) and \(pointer: coarse\)/);
   assert.match(css, /background:\s*#ffffff/);
+  assert.match(css, /@media \(max-width: 820px\)[\s\S]*\.module-grid[\s\S]*grid-template-columns:\s*repeat\(2, minmax\(0, 1fr\)\)/);
+  assert.match(css, /@media \(max-width: 820px\)[\s\S]*\.module-card,[\s\S]*min-height:\s*258px/);
+  assert.match(css, /@media \(max-width: 820px\)[\s\S]*\.module-art[\s\S]*height:\s*132px/);
+  assert.match(css, /@media \(max-width: 820px\)[\s\S]*\.module-card p,[\s\S]*-webkit-line-clamp:\s*3/);
+  assert.match(css, /@media \(hover: none\) and \(pointer: coarse\)[\s\S]*\.module-grid[\s\S]*grid-template-columns:\s*repeat\(2, minmax\(0, 1fr\)\)/);
 
   for (const asset of [
     "../public/brand/checkeat-logo.png",
